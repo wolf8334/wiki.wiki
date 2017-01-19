@@ -65,7 +65,7 @@ tomcat方面，每个实例都会有一个会话管理器。默认情况的会�
 其中的Deployer段可以不改，这是热部署用的，只要你不去打开watchEnable就没事。  
 
 
-此外，还有一个最容易忽略的地方，需要在你的应用的web.xml里加一个标记，<distributable/>。这个标记可以加在任意位置，但是必须加在顶级。也就是和其他类似filter、servlet等标签放在平级。  
+此外，还有一个最容易忽略的地方，需要在你的应用的web.xml里加一个标记，      <distributable/>     。这个标记可以加在任意位置，但是必须加在顶级。也就是和其他类似filter、servlet等标签放在平级。  
 
 上述内容配置完毕后，还要记得，访问的时候要通过Load Balance IP访问，而不要通过具体实例的tomcat url访问。当某个实例宕机以后，需要nginx来进行转发，直接访问具体实例是不能转发的，毕竟tomcat都已经defunct了，哪还能起来招呼你。  
 
@@ -74,6 +74,6 @@ tomcat方面，每个实例都会有一个会话管理器。默认情况的会�
 
 1. 编译nginx和nginx-sticky-module。记得按需添加PCRE和zlib、openssl。  
 2. 部署tomcat，修改conf/server.xml。  
-3. 部署应用，在web.xml中加入 <distributable/> 。  
+3. 部署应用，在web.xml中加入     <distributable/>     。  
 4. 依次启动tomcat，至少等第一个tomcat启动完毕以后再启动剩余的tomcat，确保有一个容器可以接受其他容器的membership请求。
 </font>

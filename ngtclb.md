@@ -74,6 +74,6 @@ tomcat方面，每个实例都会有一个会话管理器。默认情况的会�
 
 1. 编译nginx和nginx-sticky-module。记得按需添加PCRE和zlib、openssl。  
 2. 部署tomcat，修改conf/server.xml。  
-3. 部署应用，在web.xml中加入<distributable/>。  
+3. 部署应用，在web.xml中加入 <distributable/> 。  
 4. 依次启动tomcat，至少等第一个tomcat启动完毕以后再启动剩余的tomcat，确保有一个容器可以接受其他容器的membership请求。
 </font>

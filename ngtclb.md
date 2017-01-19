@@ -1,3 +1,4 @@
+<small>
 前些日子，因为项目上需要，研究了一下关于nginx和tomcat做负载均衡的东西。  
 虽然这些东西网上大把，但是觉得自己验证过的还是靠谱一些。先占个位置，回头有空了把详细过程记录下来。  
 原料:nginx最新版，tomcat7 or tomcat8，nginx-sticky module。建议Linux环境，windows下我不想折腾这些，windows下我只想休息。
@@ -75,3 +76,4 @@ tomcat方面，每个实例都会有一个会话管理器。默认情况的会�
 2. 部署tomcat，修改conf/server.xml。  
 3. 部署应用，在web.xml中加入<distributable/>。  
 4. 依次启动tomcat，至少等第一个tomcat启动完毕以后再启动剩余的tomcat，确保有一个容器可以接受其他容器的membership请求。
+</small>

@@ -13,3 +13,21 @@
 
 
 如上所述，CDH需要安装管理端和大数据环境两部分。所有部分均可离线安装，也就是说可以拿着一堆包跑进纯内网机器搭建环境。
+
+
+首先，请去 http://archive-primary.cloudera.com/cm5/redhat/6/x86_64/cm/5.10.0/RPMS/x86_64/  下载所有的rpm。JDK可以只下1.7的。下载完毕以后把这些包传到管理端的机器上，依次安装JDK、debuginfo、daemon、agent、server-db、server。安装完毕后测试一下7180端口是否正常，cloudera-scm-agent和cloudera-scm-server服务是否启停正常。装agent的时候可能会需要MySQL-Python等包，有两个办法解决。第一个是yum install xx.rpm，这个需要联网。还有一个是把系统光盘做成repo，比如CentOS-Base.repo，然后通过yum装。这些包在package里都有。server-db包实际上就是postgresql以及其他一些东西，不打算用嵌入式数据库的可以不装。
+
+
+装完以后，请使用类似的方法，在所有的大数据环境里安装agent。顾名思义，agent是用来和server通讯的，起到自动化管理的作用。安装完毕以后，还有一件事情要做，就是整理每个机器的机器名以及IP地址的对应关系，配到/etc/hosts里。每台机器都要配成一样的，并且尽量能走内网就走内网，hadoop的数据量还是可以的。改机器名在/etc/sysconfig/network里，改完重启。对，我就是有洁癖，装完了要重启一下。实际上重启除了洁癖还有一个原因，很多软件会在系统里做手脚，比如rc.local什么的，重启一把可以完整检测一次，毕竟见过太多的装完软件重启起不来的问题。
+
+
+装完以后，尝试通过浏览器访问管理端的7180端口，用户名密码都是admin。如果能正常进系统，那么基本没问题了。接下来需要安装我们的大数据环境。CDH默认集成了常用包，比如Hive、HBase、HDFS、Spark、Yarn等等，安装可以使用下一步下一步来操作。这里有一点需要说明，如果不使用pg作为系统管理端的配置源，那么需要在lib里添加其他数据源的驱动，具体路径是 /opt/cloudera/parcels/CDH-5.10.0-1.cdh5.10.0.p0.41/lib/hive/lib 。中间的CDH版本号根据每个人安装版本不同而不同。CDH可以使用Oracle、MySQL、pg等作为数据源，基本够用了。
+
+
+完成上面步骤以后，可以进入安装大数据环境的阶段了。CDH 5.x提供了称为parcel的软件分发包，默认的本地缓存位置在 /opt/cloudera/parcel-repo 。我们下载的parcel包放到这里就好。除了下载的包，还要下载同目录的manifest.json和服务器上的sha1文件，并把结尾的1去掉再传上去。sha文件里的内容是包的MD5校验和。默认一个小时系统会检测一次，可以等一个小时，也可以service cloudera-scm-server restart来重启服务，不过这个要等一会，10分钟左右吧。parcel的下载地址是 http://archive-primary.cloudera.com/cdh5/parcels/5.10.0/ 。
+
+
+安装完成以后，进入管理系统，系统会有向导页面一步一步的指导安装环境，根据系统提示来就行了，装完以后管理端会有很多报警，先不要着急处理，让系统空载一段时间，所有agent到位再说。遇到安装问题多上网查，虽然网上的确很少。不行可以star我然后请教，乐意回答。记得要star啊。
+
+
+上面的安装简介基于CentOS 6.8 x64，CDH 5.10.0.其他版本或细节请自行参考官方文档。

@@ -1,1 +1,1 @@
-Welcome to the wiki wiki!
+主要用于记录工作生活中的事情。也许有点零碎，但是重在记录嘛。
